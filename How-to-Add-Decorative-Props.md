@@ -5,16 +5,13 @@ Assumptions:
 
 Major parts:
 - The actual object
-  - The model itself (as an .ogf file)
-  - The textures for it (.dds and .thm metadata). Objects using the STALKER textures will not need to re-add those textures since they're already in the .db files
+  - The model itself (as an `.ogf` file)
+  - The textures for it (`.dds` and `.thm` metadata). Objects using the STALKER textures will not need to re-add those textures since they're already in the `.db` files
 	- Note: these textures can be overridden when you use texture mods (duh)
   - Dimensions and origins of bounding box
 - The item
   - The icon for it (as an index into an image)
   - Properties like price, weight, name, description
-
-Step-by-step:
-First, you'll want to make the necessary assets so they can be used by the game engine.
 
 # Prerequisite Software and Stuff:
 - Unpacked gamedata
@@ -27,15 +24,15 @@ You can choose to use other tools, but your experience may vary.
 I am also using the Blender 27x Keymap, if only because I am used to it. As such, hotkeys mentioned in the guide may differ from the usual Blender keybinds.
 
 # 1. Preparing the Object
-Note: If you already have an .ogf and .dds file ready to go, you can skip to Step 2, but I recommend reading through Step 1 first to cover everything required - “[Measure Bounding Box](https://docs.google.com/document/d/1m3UTzZBNaOmU6k6HOA3kfZ9D50YdQzPQOiJ-6xiLwnI/edit#heading=h.2y47flf5vaoe)” in particular.
+Note: If you already have an `.ogf` and `.dds` file ready to go, you can skip to Step 2, but I recommend reading through Step 1 first to cover everything required - [Measure Bounding Box](#1ciii-measure-bounding-box) in particular.
 
 ## 1.a. Model Textures
-These must be converted to the .dds format (I use GIMP for this). Materials are defined on a texture-by-texture basis through .thm files. These can be modified using the THM viewer in the AXRToolset.
+These must be converted to the `.dds` format (I use GIMP for this). Materials are defined on a texture-by-texture basis through `.thm` files. These can be modified using the THM viewer in the AXRToolset.
 
-These files should be placed in the textures\ folder (can be put into subfolders within, personal choice). Keep this path in mind for the next part.
+These files should be placed in the `textures/` folder (can be put into subfolders within, personal choice). Keep this path in mind for the next part.
 
 ## 1.b. Model
-If you haven't already, you need your object in the .ogf format. This can be done using Blender with the Pavelblend addon (https://github.com/PavelBlend/blender-xray/releases). You'll need to unpack the game's textures and link it to the Pavelblend addon so that the addon can link textures to materials in the object.
+If you haven't already, you need your object in the .ogf format. This can be done using Blender with the [Pavelblend addon](https://github.com/PavelBlend/blender-xray/releases). You'll need to unpack the game's textures and link it to the Pavelblend addon so that the addon can link textures to materials in the object.
 
 Your object should be positioned at the world origin, and oriented towards the negative Y direction. In-game, the object will be placed with respect to a surface aligned to the X-Y plane (in Blender). When placed on angled surfaces (e.g. walls), the face towards the negative Y direction will point towards the ground.
 
@@ -82,11 +79,11 @@ As stated before, the bones of the armature determines the collision boxes of th
 2. In object mode, transform the box to fit your object, then click Apply Shape.
 3. Increase the Mass to something large (e.g. 1000) so that it doesn't move around when pushed
 
-If you don’t want the actor to collide with the object and instead want to allow them to pass through it freely, tick “No Physics”.
+If you don’t want the actor to collide with the object and instead want to allow them to pass through it freely, tick `No Physics`.
 ### 1.c.iii. Measure Bounding Box
 This will be used to determine the size and position of the box used during the object's placement. You will want this to be accurate to the collision box you created above.
 
-If you used a single bone in the armature, the bounding box will be the same shape you used in 'Creating Collisions' above. If you originally used a different shape other than 'box' then, just for the purposes of creating this bounding box, set it to 'box' and click 'Fit to Shape'.
+If you used a single bone in the armature, the bounding box will be the same shape you used in [Creating Collisions](#1cii-creating-collisions) above. If you originally used a different shape other than 'box' then, just for the purposes of creating this bounding box, set it to 'box' and click 'Fit to Shape'.
 
 If you have multiple bones responsible for collisions, making a single box representative of all the different collision shapes is difficult to keep accurate. One compromise is to use the entire object with the method above, by duplicating your object and going back to use a single bone to repeat the above method. This has the advantage of making sure the object isn't obscured during placement, but isn't true to the actual collision boxes.
 
@@ -119,6 +116,8 @@ Press 'N' to open a panel, navigate to the 'Item' tab, record its measurements a
 The ogf should be placed in `meshes/dynamics` folder, but it's personal choice (remember this path).
 
 ## 1.d. Icon Texture
+_A better explanation is in [the Modding Book](https://igigog.github.io/anomaly-modding-book/configs/inventory_icons.html)._
+
 You'll want to render the object for the icon texture, which is used in inventories. So illuminate your object with lights, reposition the camera for a flattering angle and render with a transparent background (Render Properties > Film > Transparent).
 
 Take your new render, scale it down to fit the size of icons and export it as dds. It is good practice to have the textures in powers of 2 (e.g. 128x128, 256x256). Each cell in an inventory is 50x50, so scale the render to fit as many cells as you want (e.g. a 3x2 icon would take up 150x100). This icon texture should be placed in textures\ui.
@@ -128,9 +127,10 @@ Make sure that it is exported without compression, otherwise it'll look terrible
 The origin of the cell coordinates are at the top left, so keep the coordinates in mind for the next part.
 
 # 2. Using Hideout Furniture
-This is done through `.ltx` config files. Create an `.ltx` file and place it in `configs/items/items` and prefix it with `items_hf_`
+This is done through `.ltx` config files.\
+Create an `.ltx` file and place it in `configs/items/items` and prefix it with `items_hf_`
 
-There are two sections you need: the item itself, and the physical object. This tutorial will only cover the 'Hidden Furniture'-relevant fields, as the other ones are self-explanatory.
+There are two sections you need: the item itself, and the physical object. This tutorial will only cover the 'Hideout Furniture'-relevant fields, as the other ones are self-explanatory.
 
 Fields (Item):
 - `visual`: the ogf that is used when it is placed or dropped
@@ -139,6 +139,7 @@ Fields (Item):
 - `placeable_section`: reference to the physical object's section
 
 Fields (Physical Object):
+- `visual`: the ogf that is used when it is placed or dropped
 - `placeable_type`: specific type of object
 - `base_rotation`: initial rotation of the object prior to placing
   - Useful if you don't want to export the object again or are using model from the game files
@@ -151,5 +152,32 @@ Fields (Physical Object):
   - Use the `Location` measured in [1.c. Measure Bounding Box](#1ciii-measure-bounding-box)
 
 # 3. Adding crafting recipes
+This is easily done by DLTX-ing the [`configs/items/settings/craft.ltx`](https://github.com/Tosox/STALKER-Anomaly-gamedata/blob/v1.5.2/gamedata/configs/items/settings/craft.ltx) file.
+This file also contains a brief explanation.
+
+Example:
+```ini
+![2]
+x_device_metal_torch = 1, recipe_basic_0, lead_box,1,device_flashlight,1,prt_i_capacitors,2,prt_i_scrap,2
+```
 
 # 4. Adding items to traders
+Items can be easily added through HF's system, which uses the widely used `trader_autoinject.script`.
+
+Create a `trade_<unique name>.ltx` file and place it in `configs/items/settings/hideout_furniture/trade`. Then populate the following fields:
+
+| Field | Description |
+| --- | --- |
+| `items` | List of items
+| `factions` | List of factions |
+| `min_supply_level` | Minimum supply level for traders to sell the item(s) |
+| `amount` | Amount of each item to be sold |
+
+Example:
+```ini
+[nomad_lights_lamp]
+items = device_gas_lamp
+factions = bandit, greh, stalker, isg, renegade
+min_supply_level = 1
+amount = 1
+```
